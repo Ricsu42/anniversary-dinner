@@ -1465,49 +1465,33 @@
     const pages = document.querySelectorAll(".page");
     const bgm = document.getElementById("bgm");
     const audioBtn = document.getElementById("audioBtn");
-
-    // ==========================================
-    // AUDIO: MULAI LANGSUNG DETIK 00:52 (TANPA FADE)
-    // ==========================================
-    const BGM_START_SEC = 52; // Mulai dari 00:52
+    const BGM_START_TIME = 52; // Mulai dari menit 00:52 (52 detik)
     let playing = false;
 
-    function jumpToStartMark() {
-      if (bgm.currentTime < BGM_START_SEC) {
-        try {
-          bgm.currentTime = BGM_START_SEC;
-        } catch (e) {}
+    function playBgmFromStartMark() {
+      if (bgm.currentTime < BGM_START_TIME) {
+        bgm.currentTime = BGM_START_TIME;
       }
-    }
-
-    bgm.addEventListener("loadedmetadata", jumpToStartMark);
-
-    bgm.addEventListener("ended", () => {
-      bgm.currentTime = BGM_START_SEC;
-      bgm.play().catch(() => {});
-    });
-
-    function playBgmDirect() {
-      jumpToStartMark();
-      bgm.volume = 1;
-      bgm.play().then(() => {
-        jumpToStartMark();
+      return bgm.play().then(() => {
         playing = true;
         audioBtn.textContent = "Audio On";
-      }).catch(() => {
-        audioBtn.textContent = "Audio Off";
       });
     }
 
-    function pauseBgmDirect() {
-      bgm.pause();
-      playing = false;
-      audioBtn.textContent = "Audio Off";
-    }
+    bgm.addEventListener("loadedmetadata", () => {
+      if (bgm.currentTime < BGM_START_TIME) {
+        bgm.currentTime = BGM_START_TIME;
+      }
+    });
+
+    bgm.addEventListener("ended", () => {
+      bgm.currentTime = BGM_START_TIME;
+      bgm.play().catch(() => {});
+    });
 
     function startAudioIfIdle() {
       if (playing) return;
-      playBgmDirect();
+      playBgmFromStartMark().catch(() => {});
     }
 
     function openBook() {
@@ -1520,7 +1504,6 @@
     }
 
     function closeBook() {
-      pauseBgmDirect();
       bookCover.classList.remove("is-open");
       setTimeout(() => {
         bookCover.classList.remove("unlocking");
@@ -1567,9 +1550,13 @@
 
     audioBtn.addEventListener("click", () => {
       if (playing) {
-        pauseBgmDirect();
+        bgm.pause();
+        playing = false;
+        audioBtn.textContent = "Audio Off";
       } else {
-        playBgmDirect();
+        playBgmFromStartMark().catch(() => {
+          audioBtn.textContent = "No Audio";
+        });
       }
     });
 
