@@ -1467,48 +1467,10 @@
     const audioBtn = document.getElementById("audioBtn");
 
     // ==========================================
-    // AUDIO: MULAI DETIK 00:52 + FADE-IN & FADE-OUT
+    // AUDIO: MULAI LANGSUNG DETIK 00:52 (TANPA FADE)
     // ==========================================
-    const BGM_START_SEC = 52;      // Mulai dari 00:52
-    const BGM_MAX_VOL = 0.85;      // Volume maksimal (0.0 - 1.0)
-    const FADE_IN_MS = 2200;       // Durasi fade-in 2.2 detik
-    const FADE_OUT_MS = 900;       // Durasi fade-out saat tombol off / tutup buku
-    const END_FADE_SEC = 3.2;      // Mulai fade-out 3.2 detik sebelum lagu habis
-
+    const BGM_START_SEC = 52; // Mulai dari 00:52
     let playing = false;
-    let fadeRafId = null;
-    let isAutoLoopFading = false;
-
-    function cancelVolumeFade() {
-      if (fadeRafId !== null) {
-        cancelAnimationFrame(fadeRafId);
-        fadeRafId = null;
-      }
-    }
-
-    function fadeVolumeTo(targetVol, durationMs, onComplete) {
-      cancelVolumeFade();
-      const startVol = bgm.volume;
-      const startTime = performance.now();
-
-      function tick(now) {
-        const progress = Math.min(1, (now - startTime) / durationMs);
-        // Kurva halus (ease-in-out)
-        const eased = progress < 0.5
-          ? 2 * progress * progress
-          : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-        bgm.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * eased));
-
-        if (progress < 1) {
-          fadeRafId = requestAnimationFrame(tick);
-        } else {
-          fadeRafId = null;
-          if (onComplete) onComplete();
-        }
-      }
-
-      fadeRafId = requestAnimationFrame(tick);
-    }
 
     function jumpToStartMark() {
       if (bgm.currentTime < BGM_START_SEC) {
@@ -1520,51 +1482,32 @@
 
     bgm.addEventListener("loadedmetadata", jumpToStartMark);
 
-    // Fade-out lembut menjelang akhir lagu, lalu ulang dari 00:52 dengan fade-in
-    bgm.addEventListener("timeupdate", () => {
-      if (!playing || bgm.paused || !isFinite(bgm.duration) || bgm.duration <= BGM_START_SEC) return;
-      const remaining = bgm.duration - bgm.currentTime;
-      if (remaining <= END_FADE_SEC && !isAutoLoopFading) {
-        isAutoLoopFading = true;
-        fadeVolumeTo(0, Math.max(400, remaining * 1000));
-      }
-    });
-
     bgm.addEventListener("ended", () => {
-      isAutoLoopFading = false;
       bgm.currentTime = BGM_START_SEC;
-      bgm.volume = 0;
-      bgm.play().then(() => {
-        fadeVolumeTo(BGM_MAX_VOL, FADE_IN_MS);
-      }).catch(() => {});
+      bgm.play().catch(() => {});
     });
 
-    function playBgmWithFadeIn() {
-      isAutoLoopFading = false;
+    function playBgmDirect() {
       jumpToStartMark();
-      bgm.volume = 0;
+      bgm.volume = 1;
       bgm.play().then(() => {
         jumpToStartMark();
         playing = true;
         audioBtn.textContent = "Audio On";
-        fadeVolumeTo(BGM_MAX_VOL, FADE_IN_MS);
       }).catch(() => {
         audioBtn.textContent = "Audio Off";
       });
     }
 
-    function pauseBgmWithFadeOut() {
-      if (!playing) return;
+    function pauseBgmDirect() {
+      bgm.pause();
       playing = false;
       audioBtn.textContent = "Audio Off";
-      fadeVolumeTo(0, FADE_OUT_MS, () => {
-        bgm.pause();
-      });
     }
 
     function startAudioIfIdle() {
       if (playing) return;
-      playBgmWithFadeIn();
+      playBgmDirect();
     }
 
     function openBook() {
@@ -1577,7 +1520,7 @@
     }
 
     function closeBook() {
-      pauseBgmWithFadeOut();
+      pauseBgmDirect();
       bookCover.classList.remove("is-open");
       setTimeout(() => {
         bookCover.classList.remove("unlocking");
@@ -1624,9 +1567,9 @@
 
     audioBtn.addEventListener("click", () => {
       if (playing) {
-        pauseBgmWithFadeOut();
+        pauseBgmDirect();
       } else {
-        playBgmWithFadeIn();
+        playBgmDirect();
       }
     });
 
