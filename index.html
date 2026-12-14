@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>25 Desember 2026 — Charné Steakroom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --table-bg: #dcd3c2;
+      --cloth-cover: #271719;
+      --cloth-cover-light: #352023;
+      --leather-strap: #4a2822;
+      --paper: #f7f3ea;
+      --paper-card: #fcfaf5;
+      --ink: #1a1816;
+      --ink-muted: #635d54;
+      --accent: #7a232e;
+      --accent-dark: #58161f;
+      --brass: #c5a065;
+      --brass-dark: #8c6b36;
+      --hairline: rgba(26, 24, 22, 0.14);
+      --hairline-strong: rgba(26, 24, 22, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 50% 35%, #e6dfd1 0%, var(--table-bg) 100%);
+      color: var(--ink);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* 3D Book Stage */
+    .book-scene {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 430px;
+      min-height: 625px;
+      perspective: 2000px;
+    }
+
+    /* Stacked Paper Pages */
+    .book-interior {
+      position: relative;
+      width: 100%;
+      min-height: 625px;
+      background-color: var(--paper);
+      border-radius: 4px 14px 14px 4px;
+      border: 1px solid var(--hairline-strong);
+      box-shadow:
+        3px 0 0 #ece6d9,
+        4px 0 0 rgba(26, 24, 22, 0.16),
+        7px 0 0 #f4efe4,
+        8px 0 0 rgba(26, 24, 22, 0.16),
+        11px 0 0 #e7e0d2,
+        12px 0 0 rgba(26, 24, 22, 0.2),
+        0 28px 52px -16px rgba(26, 24, 22, 0.34);
+      overflow: hidden;
+    }
+
+    .book-interior::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 20px;
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.2) 0%,
+        rgba(255, 255, 255, 0.18) 35%,
+        rgba(0, 0, 0, 0.08) 75%,
+        transparent 100%
+      );
+      border-right: 1px solid rgba(26, 24, 22, 0.1);
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    /* Hardcover Front Flap */
+    .book-cover {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: linear-gradient(145deg, var(--cloth-cover-light) 0%, var(--cloth-cover) 100%);
+      border-radius: 4px 14px 14px 4px;
+      border: 1px solid #160c0d;
+      box-shadow:
+        4px 4px 0 #1b0f11,
+        0 28px 54px -14px rgba(20, 12, 13, 0.55);
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.95s cubic-bezier(0.32, 0.04, 0.18, 1), opacity 0.4s ease 0.55s;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 24px 28px 34px;
+      color: #f3ece0;
+    }
+
+    .book-cover::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 24px;
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.45) 0%,
+        rgba(255, 255, 255, 0.08) 30%,
+        rgba(0, 0, 0, 0.35) 75%,
+        rgba(255, 255, 255, 0.06) 100%
+      );
+      border-right: 1px solid rgba(0, 0, 0, 0.5);
+    }
+
+    .cover-deboss-frame {
+      position: relative;
+      height: 100%;
+      flex: 1;
+      border: 1px solid rgba(197, 160, 101, 0.42);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .cover-deboss-frame::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(197, 160, 101, 0.18);
+      pointer-events: none;
+    }
+
+    .book-cover.is-open {
+      transform: rotateY(-135deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cover-upper {
+      padding-top: 4px;
+    }
+
+    .cover-top-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass);
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .cover-upper h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1.08;
+      color: #f6efe2;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .cover-upper h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: #e6cfa5;
+    }
+
+    .cover-strap-clearance {
+      height: 92px;
+      flex-shrink: 0;
+    }
+
+    .cover-lower {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-bottom: 4px;
+    }
+
+    .cover-dedication {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17.5px;
+      font-style: italic;
+      line-height: 1.5;
+      color: rgba(243, 236, 224, 0.88);
+      max-width: 260px;
+      margin: 0 auto;
+    }
+
+    .cover-bottom-date {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      color: var(--brass);
+      text-transform: uppercase;
+    }
+
+    /* Interactive Leather Strap & Brass Clasp Lock */
+    .lock-assembly {
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .leather-strap {
+      width: 116px;
+      height: 44px;
+      background: linear-gradient(180deg, #59312a 0%, var(--leather-strap) 50%, #381d18 100%);
+      border: 1px solid #24110e;
+      border-radius: 22px 4px 4px 22px;
+      box-shadow: -4px 6px 14px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      padding-left: 9px;
+      position: relative;
+      transform-origin: right center;
+      transition: transform 0.55s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.4s ease;
+    }
+
+    .leather-strap::before {
+      content: "";
+      position: absolute;
+      inset: 4px 6px 4px 5px;
+      border: 1px dashed rgba(226, 195, 145, 0.45);
+      border-radius: 18px 2px 2px 18px;
+      pointer-events: none;
+    }
+
+    .brass-lock {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #e5c68b, var(--brass) 60%, var(--brass-dark) 100%);
+      border: 1.5px solid #6b4f23;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s ease;
+    }
+
+    .keyhole-icon {
+      width: 11px;
+      height: 15px;
+      fill: #2c1d0b;
+    }
+
+    .lock-hint {
+      margin-top: 8px;
+      margin-right: 16px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(229, 198, 139, 0.85);
+      white-space: nowrap;
+      animation: pulseHint 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    .book-cover.unlocking .brass-lock {
+      transform: rotate(90deg) scale(1.06);
+    }
+
+    .book-cover.unlocking .leather-strap {
+      transform: translateX(42px) rotate(-8deg);
+      opacity: 0;
+    }
+
+    .book-cover.unlocking .lock-hint {
+      opacity: 0;
+    }
+
+    /* Interior Pages */
+    .page {
+      display: none;
+      padding: 22px 22px 24px 32px;
+      min-height: 625px;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-origin: left center;
+    }
+
+    .page.active {
+      display: flex;
+      animation: pageFlip 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageFlip {
+      from {
+        opacity: 0;
+        transform: rotateY(-10deg) translateX(8px);
+      }
+      to {
+        opacity: 1;
+        transform: rotateY(0deg) translateX(0);
+      }
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .page-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-muted);
+      user-select: none;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .audio-btn, .reminder-chip-btn {
+      background: transparent;
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .reminder-chip-btn:hover, .audio-btn:hover {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+
+    h2 em {
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .body-copy {
+      font-size: 13px;
+      line-height: 1.62;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Details Ledger */
+    .ledger {
+      background-color: var(--paper-card);
+      border: 1px solid var(--hairline-strong);
+      padding: 13px 15px;
+      margin-bottom: 12px;
+    }
+
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 7.5px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 13px;
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .ledger-row:first-child {
+      padding-top: 2px;
+    }
+
+    .ledger-row span:first-child {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .ledger-row span:last-child {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .map-link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .map-link:hover {
+      color: var(--accent-dark);
+    }
+
+    /* Reminder Popover Bar */
+    .reminder-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .reminder-opt-btn {
+      flex: 1;
+      background-color: var(--paper-card);
+      border: 1px solid var(--hairline-strong);
+      padding: 8px 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .reminder-opt-btn:hover {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    /* Menu Selector — Multi-row Wrapping Tabs so Drinks & All Categories are Always Visible */
+    .menu-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .tab-btn {
+      background: var(--paper-card);
+      border: 1px solid var(--hairline-strong);
+      padding: 5px 8px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background-color: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .menu-scroll {
+      max-height: 245px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 10px;
+      transition: max-height 0.2s ease;
+    }
+
+    .menu-scroll.expanded {
+      max-height: 295px;
+    }
+
+    .sub-cat-divider {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 10px 0 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px dashed var(--hairline-strong);
+    }
+
+    .sub-cat-divider:first-child {
+      margin-top: 0;
+    }
+
+    .dish-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+      background-color: var(--paper-card);
+      border: 1px solid var(--hairline);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .dish-item.selected {
+      border-color: var(--accent);
+      background-color: #f9eff0;
+    }
+
+    .dish-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+
+    .dish-desc {
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    .dish-meta {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .dish-price {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      color: var(--brass-dark);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .dish-check {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      padding: 2px 6px;
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink-muted);
+    }
+
+    .dish-item.selected .dish-check {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .steak-prefs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .steak-prefs.hidden {
+      display: none;
+    }
+
+    .pref-select {
+      width: 100%;
+      background-color: var(--paper-card);
+      border: 1px solid var(--hairline-strong);
+      padding: 7px 9px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      color: var(--ink);
+    }
+
+    /* Confirmation Box */
+    .selected-menu-box {
+      background-color: var(--paper-card);
+      border: 1px dashed var(--hairline-strong);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    .selected-menu-box strong {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Photo Box Collage Controls */
+    .photobox-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .cycle-btn {
+      background-color: var(--paper-card);
+      border: 1px solid var(--hairline-strong);
+      padding: 6px 9px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      color: var(--ink);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .cycle-btn:hover {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .zoom-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: var(--paper-card);
+      border: 1px solid var(--hairline-strong);
+      padding: 5px 10px;
+      margin-bottom: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      color: var(--ink-muted);
+    }
+
+    .zoom-toolbar.hidden {
+      display: none;
+    }
+
+    .zoom-toolbar input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .mini-action-btn {
+      background: transparent;
+      border: 1px solid var(--hairline-strong);
+      padding: 3px 7px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .photostrip-scroll-wrap {
+      max-height: 365px;
+      overflow-y: auto;
+      padding: 4px 0 10px;
+      margin-bottom: 8px;
+    }
+
+    .photostrip-preview {
+      margin: 0 auto;
+      width: 228px;
+      padding: 12px 12px 15px;
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, width 0.2s ease;
+    }
+
+    .photostrip-preview.orient-portrait {
+      width: 196px;
+    }
+
+    .photostrip-preview.theme-cream {
+      background-color: #fbf8f1;
+      color: #191816;
+    }
+
+    .photostrip-preview.theme-velvet {
+      background-color: #181515;
+      color: #f4ede0;
+    }
+
+    .photostrip-preview.theme-film {
+      background-color: #121212;
+      color: #e8dfc8;
+      border-left: 8px dashed #3a3732;
+      border-right: 8px dashed #3a3732;
+    }
+
+    .photostrip-preview.theme-bordeaux {
+      background-color: #4f161e;
+      color: #f6efe2;
+      border-color: #350d13;
+    }
+
+    .photostrip-preview.theme-sage {
+      background-color: #dce0d2;
+      color: #1f261e;
+      border-color: #aeb5a0;
+    }
+
+    .photostrip-preview.theme-blush {
+      background-color: #f3e1e1;
+      color: #3a1f23;
+      border-color: #d6b6b8;
+    }
+
+    .strip-top-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.74;
+      margin-bottom: 7px;
+    }
+
+    .photo-slots {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .photo-slot {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: rgba(128, 120, 110, 0.14);
+      border: 1px dashed rgba(128, 120, 110, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .photostrip-preview.orient-portrait .photo-slot {
+      aspect-ratio: 4 / 5;
+    }
+
+    .photo-slot.has-image {
+      border-style: solid;
+      border-color: rgba(128, 120, 110, 0.3);
+      cursor: grab;
+    }
+
+    .photo-slot.has-image:active {
+      cursor: grabbing;
+    }
+
+    .photo-slot.active-edit {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .photo-slot img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      pointer-events: none;
+      max-width: none;
+      max-height: none;
+    }
+
+    .replace-photo-pill {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: rgba(25, 24, 22, 0.75);
+      color: #f7f3ea;
+      border: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 8px;
+      padding: 2px 6px;
+      cursor: pointer;
+      z-index: 5;
+      text-transform: uppercase;
+    }
+
+    .photo-slot.tone-none img { filter: none; }
+    .photo-slot.tone-warm img { filter: contrast(1.06) saturate(1.14) sepia(0.16); }
+    .photo-slot.tone-candle img { filter: brightness(0.92) contrast(1.18) saturate(1.08) sepia(0.22); }
+    .photo-slot.tone-rose img { filter: brightness(1.03) contrast(1.02) saturate(1.15) hue-rotate(-8deg) sepia(0.1); }
+    .photo-slot.tone-vintage img { filter: brightness(1.04) contrast(0.9) saturate(0.8) sepia(0.32); }
+    .photo-slot.tone-noir img { filter: grayscale(1) contrast(1.22) brightness(0.96); }
+
+    .slot-placeholder {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      text-align: center;
+      padding: 6px;
+      opacity: 0.78;
+    }
+
+    .strip-footer {
+      text-align: center;
+      border-top: 1px solid currentColor;
+      padding-top: 7px;
+    }
+
+    .strip-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 2px;
+    }
+
+    .strip-caption {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    /* Footer Navigation */
+    .page-nav {
+      display: flex;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .btn-primary, .btn-secondary, .btn-wa {
+      padding: 12px 15px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background-color: var(--accent);
+      color: #f7f3ea;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--ink);
+      border-color: var(--hairline-strong);
+    }
+
+    .btn-wa {
+      flex: 1;
+      background-color: #1f4d36;
+      color: #f7f3ea;
+      border-color: #1f4d36;
+    }
+
+    .btn-wa:hover {
+      background-color: #173b29;
+    }
+
+    /* ==========================================
+       SECRET HOST BILL CALCULATOR MODAL (RICKY ONLY)
+       ========================================== */
+    .secret-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(20, 14, 15, 0.78);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .secret-modal.open {
+      display: flex;
+    }
+
+    .secret-sheet {
+      width: 100%;
+      max-width: 420px;
+      max-height: 88dvh;
+      background-color: var(--paper);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .secret-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .secret-head h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .secret-close {
+      background: transparent;
+      border: 1px solid var(--hairline-strong);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    .secret-search {
+      width: 100%;
+      background: var(--paper-card);
+      border: 1px solid var(--hairline-strong);
+      padding: 7px 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .secret-items-list {
+      overflow-y: auto;
+      max-height: 220px;
+      border: 1px solid var(--hairline);
+      background: var(--paper-card);
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+
+    .secret-cat-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 10px 0 4px;
+      letter-spacing: 0.08em;
+    }
+
+    .secret-cat-label:first-child {
+      margin-top: 0;
+    }
+
+    .secret-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 12px;
+    }
+
+    .secret-item-row:last-child {
+      border-bottom: none;
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 22px;
+      height: 22px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--paper);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .qty-val {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      min-width: 14px;
+      text-align: center;
+    }
+
+    .bill-breakdown {
+      background: var(--paper-card);
+      border: 1px solid var(--hairline-strong);
+      padding: 11px 13px;
+      font-size: 12.5px;
+    }
+
+    .bill-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3.5px 0;
+    }
+
+    .bill-line.muted {
+      color: var(--ink-muted);
+      font-size: 11.5px;
+    }
+
+    .bill-line.deposit {
+      color: #1f4d36;
+      font-weight: 600;
+    }
+
+    .bill-line.net-total {
+      margin-top: 5px;
+      padding-top: 7px;
+      border-top: 1px solid var(--hairline-strong);
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--accent);
+    }
+
+    .service-select {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      padding: 2px 4px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--paper);
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgm" src="bgm-main.mp3" loop preload="auto"></audio>
+  <input type="file" id="multiPhotoInput" accept="image/*" multiple style="display:none;" />
+  <input type="file" id="singlePhotoInput" accept="image/*" style="display:none;" />
+
+  <div class="book-scene">
+    <!-- HARDCOVER WITH LEATHER STRAP & BRASS CLASP LOCK -->
+    <div class="book-cover" id="bookCover">
+      <div class="cover-deboss-frame">
+        <div class="cover-upper">
+          <span class="cover-top-label">Undangan Pribadi</span>
+          <h1>Tahun <em>Pertama</em></h1>
+        </div>
+
+        <div class="cover-strap-clearance" aria-hidden="true"></div>
+
+        <div class="cover-lower">
+          <p class="cover-dedication">
+            Sebuah malam untuk Helen Afriani, merayakan 365 hari yang bermula sejak 25 Desember 2025.
+          </p>
+          <div class="cover-bottom-date">25 Desember 2026</div>
+        </div>
+      </div>
+
+      <div class="lock-assembly" id="bookLockBtn" role="button" tabindex="0" aria-label="Buka kunci buku">
+        <div class="leather-strap">
+          <div class="brass-lock">
+            <svg class="keyhole-icon" viewBox="0 0 16 22" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="8" cy="6.5" r="4.5" />
+              <path d="M5.5 9.5L4.2 19.5H11.8L10.5 9.5H5.5Z" />
+            </svg>
+          </div>
+        </div>
+        <span class="lock-hint">Ketuk kunci untuk membuka</span>
+      </div>
+    </div>
+
+    <!-- BOOK INTERIOR PAGES -->
+    <main class="book-interior">
+      <!-- PAGE I: INVITATION DETAILS + SET REMINDER -->
+      <section class="page active" data-page="1">
+        <div>
+          <header class="page-header">
+            <span class="page-num secret-trigger">Halaman I</span>
+            <div class="header-actions">
+              <button type="button" class="audio-btn" id="audioBtn">Audio Off</button>
+            </div>
+          </header>
+
+          <span class="kicker">Makan Malam Berdua</span>
+          <h2>Untuk <em>Helen Afriani,</em></h2>
+          <p class="body-copy">
+            Genap satu tahun sejak <strong>25 Desember 2025</strong>, dan setiap hari bersamamu selalu menjadi bagian terbaiknya. Malam ini, saya ingin merayakan bab pertama kita lewat makan malam berdua.
+          </p>
+
+          <div class="ledger">
+            <div class="ledger-row">
+              <span>Hari, Tanggal</span>
+              <span>Jumat, 25 Desember 2026</span>
+            </div>
+            <div class="ledger-row">
+              <span>Waktu</span>
+              <span>18.00 WIB (Sesi Dinner)</span>
+            </div>
+            <div class="ledger-row">
+              <span>Tempat</span>
+              <span>
+                <a class="map-link" href="https://maps.app.goo.gl/kQDfTYG2SLjtBMet8" target="_blank" rel="noopener noreferrer">
+                  Charné Steakroom ↗
+                </a>
+              </span>
+            </div>
+            <div class="ledger-row">
+              <span>Jumlah Tamu</span>
+              <span>2 Pax (Ricky &amp; Helen)</span>
+            </div>
+            <div class="ledger-row">
+              <span>Pakaian</span>
+              <span>Smart Casual / Earth Tone</span>
+            </div>
+          </div>
+
+          <div class="reminder-bar">
+            <a class="reminder-opt-btn" id="gcalLink" target="_blank" rel="noopener noreferrer">
+              + Google Calendar
+            </a>
+            <button type="button" class="reminder-opt-btn" id="icsDownloadBtn">
+              + Apple / HP Reminder
+            </button>
+          </div>
+        </div>
+
+        <footer class="page-nav">
+          <button type="button" class="btn-secondary" id="closeBookBtn">Tutup Buku</button>
+          <button type="button" class="btn-primary" data-goto="2">Pilih Menu →</button>
+        </footer>
+      </section>
+
+      <!-- PAGE II: PILIH MENU CHARNÉ STEAKROOM -->
+      <section class="page" data-page="2">
+        <div>
+          <header class="page-header">
+            <span class="page-num secret-trigger">Halaman II</span>
+          </header>
+
+          <span class="kicker">Charné Ribroom &amp; Steakroom</span>
+          <h2>Pilih <em>Menu Favoritmu</em></h2>
+          <p class="body-copy" style="margin-bottom: 10px;">
+            Ketuk kategori lalu pilih hidangan dan minuman favoritmu.
+          </p>
+
+          <div class="menu-tabs" id="menuTabs">
+            <button type="button" class="tab-btn active" data-cat="steaks">Steaks</button>
+            <button type="button" class="tab-btn" data-cat="mains">Mains &amp; Specials</button>
+            <button type="button" class="tab-btn" data-cat="pasta">Pasta &amp; Risotto</button>
+            <button type="button" class="tab-btn" data-cat="appetizers">Appetizers</button>
+            <button type="button" class="tab-btn" data-cat="sides">Sides &amp; Kids</button>
+            <button type="button" class="tab-btn" data-cat="desserts">Desserts</button>
+            <button type="button" class="tab-btn" data-cat="drinks">Drinks</button>
+          </div>
+
+          <div class="menu-scroll" id="menuList"></div>
+
+          <div class="steak-prefs" id="steakPrefs">
+            <select class="pref-select" id="donenessSelect" aria-label="Tingkat Kematangan Steak">
+              <option value="Medium Rare">Kematangan: Medium Rare</option>
+              <option value="Medium" selected>Kematangan: Medium</option>
+              <option value="Medium Well">Kematangan: Medium Well</option>
+              <option value="Sesuai Rekomendasi Chef">Sesuai Rekomendasi Chef</option>
+            </select>
+            <select class="pref-select" id="sauceSelect" aria-label="Pilihan Saus Steak">
+              <option value="Tanpa Tambahan Saus">Saus: Tanpa Tambahan</option>
+              <option value="Truffle Mushroom">Saus: Truffle Mushroom (+35K)</option>
+              <option value="Blackpepper">Saus: Blackpepper (+35K)</option>
+              <option value="Beef Au Jus">Saus: Beef Au Jus (+35K)</option>
+              <option value="Beurre Blanc">Saus: Beurre Blanc (+35K)</option>
+            </select>
+          </div>
+        </div>
+
+        <footer class="page-nav">
+          <button type="button" class="btn-secondary" data-goto="1">← Undangan</button>
+          <button type="button" class="btn-primary" data-goto="3">Konfirmasi →</button>
+        </footer>
+      </section>
+
+      <!-- PAGE III: KONFIRMASI & WHATSAPP (ZERO BILL / ZERO DEPOSIT) -->
+      <section class="page" data-page="3">
+        <div>
+          <header class="page-header">
+            <span class="page-num secret-trigger">Halaman III</span>
+            <button type="button" class="reminder-chip-btn" id="icsDownloadBtn2">+ Reminder</button>
+          </header>
+
+          <span class="kicker">Ringkasan Reservasi</span>
+          <h2>Siap untuk <em>Malam Ini</em></h2>
+          <p class="body-copy" style="margin-bottom: 12px;">
+            Periksa kembali detail reservasi dan pilihan menumu sebelum mengirim konfirmasi ke WhatsApp.
+          </p>
+
+          <div class="ledger" style="margin-bottom: 12px;">
+            <div class="ledger-row">
+              <span>Tamu</span>
+              <span>Helen Afriani (2 Pax)</span>
+            </div>
+            <div class="ledger-row">
+              <span>Jadwal</span>
+              <span>25 Des 2026 • 18.00 – 19.45 WIB</span>
+            </div>
+            <div class="ledger-row">
+              <span>Lokasi</span>
+              <span>
+                <a class="map-link" href="https://maps.app.goo.gl/kQDfTYG2SLjtBMet8" target="_blank" rel="noopener noreferrer">
+                  Charné Steakroom (Google Maps) ↗
+                </a>
+              </span>
+            </div>
+            <div class="ledger-row">
+              <span>Catatan</span>
+              <span>Toleransi kedatangan maks. 18.20 WIB</span>
+            </div>
+          </div>
+
+          <div class="selected-menu-box" id="summaryMenuBox"></div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <button type="button" class="btn-wa" id="sendWaBtn">Kirim Konfirmasi ke WhatsApp Ricky</button>
+            <button type="button" class="btn-secondary" style="width: 100%;" data-goto="4">Buka Kolase Photo Box (Setelah Makan) →</button>
+          </div>
+        </div>
+
+        <footer class="page-nav" style="margin-top: 12px;">
+          <button type="button" class="btn-secondary" data-goto="2">← Ubah Menu</button>
+        </footer>
+      </section>
+
+      <!-- PAGE IV: KOLASE FOTO / PHOTO BOX UNTUK INSTAGRAM -->
+      <section class="page" data-page="4">
+        <div>
+          <header class="page-header">
+            <span class="page-num">Halaman IV</span>
+          </header>
+
+          <span class="kicker">Kenangan Setelah Makan</span>
+          <h2>Photo Box <em>Instagram</em></h2>
+
+          <div class="photobox-controls">
+            <button type="button" class="cycle-btn" id="uploadAllBtn">+ Pilih 3 Foto</button>
+            <button type="button" class="cycle-btn" id="slotCountBtn">Slot: 3 Foto</button>
+            <button type="button" class="cycle-btn" id="orientCycleBtn">Format: Landscape</button>
+            <button type="button" class="cycle-btn" id="themeCycleBtn">Bingkai: Cream</button>
+            <button type="button" class="cycle-btn" id="toneCycleBtn">Tone: Asli</button>
+          </div>
+
+          <div class="zoom-toolbar hidden" id="zoomToolbar">
+            <span id="activeSlotLabel">Foto 01</span>
+            <input type="range" id="zoomSlider" min="1" max="2.6" step="0.02" value="1" aria-label="Zoom Foto" />
+            <button type="button" class="mini-action-btn" id="resetPosBtn">Reset</button>
+          </div>
+
+          <div class="photostrip-scroll-wrap">
+            <div class="photostrip-preview theme-cream orient-landscape" id="photoStrip">
+              <div class="strip-top-meta">
+                <span>CHARNÉ STEAKROOM</span>
+                <span>25.12.2026</span>
+              </div>
+
+              <div class="photo-slots" id="photoSlots"></div>
+
+              <div class="strip-footer">
+                <div class="strip-headline">One Year Together</div>
+                <div class="strip-caption">365 DAYS OF US • SNAP &amp; KEEP</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="page-nav">
+          <button type="button" class="btn-secondary" data-goto="3">← Kembali</button>
+          <button type="button" class="btn-primary" id="downloadCollageBtn">Simpan Kolase PNG</button>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- SECRET HOST BILL CALCULATOR MODAL (RICKY ONLY) -->
+  <div class="secret-modal" id="secretBillModal" role="dialog" aria-modal="true" aria-label="Kalkulator Bill Host">
+    <div class="secret-sheet">
+      <div class="secret-head">
+        <div>
+          <span class="kicker" style="margin-bottom:2px;">Mode Khusus Ricky</span>
+          <h3>Estimasi Bill &amp; Deposit</h3>
+        </div>
+        <button type="button" class="secret-close" id="closeSecretModal">Tutup</button>
+      </div>
+
+      <input type="text" class="secret-search" id="secretSearchInput" placeholder="Cari menu untuk ditambah/kurangi..." />
+
+      <div class="secret-items-list" id="secretItemsList"></div>
+
+      <div class="bill-breakdown" id="billBreakdown"></div>
+    </div>
+  </div>
+
+  <script>
+    const MAPS_URL = "https://maps.app.goo.gl/kQDfTYG2SLjtBMet8";
+    const DEPOSIT_AMOUNT = 200000;
+
+    // COMPLETE CHARNÉ MENU (ALL 62 ITEMS)
+    const FULL_MENU_ITEMS = [
+      // Butcher Selection (MB5)
+      { tab: "steaks", sub: "Butcher Selection (MB5)", name: "Ribeye MB5", desc: "Beautiful marbling; juicy, buttery eating experience", price: "435K", numPrice: 435000 },
+      { tab: "steaks", sub: "Butcher Selection (MB5)", name: "Bone-In Ribeye", desc: "Bone left intact; exceptional juiciness, rich marbling, bold beef flavor", price: "485K", numPrice: 485000 },
+      { tab: "steaks", sub: "Butcher Selection (MB5)", name: "Flat Iron MB5", desc: "The Butcher's Favorite; exceptional tenderness and rich flavor", price: "375K", numPrice: 375000 },
+      { tab: "steaks", sub: "Butcher Selection (MB5)", name: "Flank MB5", desc: "Classic cut with pronounced beef flavor and satisfying bite", price: "295K", numPrice: 295000 },
+      { tab: "steaks", sub: "Butcher Selection (MB5)", name: "Striploin MB5", desc: "Balance of tenderness, juiciness, and rich beef flavor", price: "425K", numPrice: 425000 },
+
+      // Butcher Selection — MB7 Signature Cut (Single Steak)
+      { tab: "steaks", sub: "Butcher Selection — MB7 Signature Cut (Single Steak)", name: "Ribeye MB7", desc: "Wagyu MB7 premium beef (200g), termasuk signature truffle fries dengan free refills", price: "575K", numPrice: 575000 },
+      { tab: "steaks", sub: "Butcher Selection — MB7 Signature Cut (Single Steak)", name: "Flank MB7", desc: "Wagyu MB7 premium beef (200g), termasuk signature truffle fries dengan free refills", price: "450K", numPrice: 450000 },
+      { tab: "steaks", sub: "Butcher Selection — MB7 Signature Cut (Single Steak)", name: "Flat Iron MB7", desc: "Wagyu MB7 premium beef (200g), termasuk signature truffle fries dengan free refills", price: "495K", numPrice: 495000 },
+      { tab: "steaks", sub: "Butcher Selection — MB7 Signature Cut (Single Steak)", name: "Striploin MB7", desc: "Wagyu MB7 premium beef (200g), termasuk signature truffle fries dengan free refills", price: "550K", numPrice: 550000 },
+
+      // Sauce Selection
+      { tab: "steaks", sub: "Sauce Selection", name: "Tambahan Saus Steak (Truffle Mushroom / Blackpepper / Beef Au Jus / Beurre Blanc)", desc: "Tambahan saus pilihan untuk steak", price: "+35K", numPrice: 35000 },
+
+      // House Specials
+      { tab: "mains", sub: "House Specials", name: "Coffee-Rub Beef Short Ribs", desc: "48 hours slow cooked beef short ribs, beef au jus, house salad, julienned potatoes", price: "420K", numPrice: 420000 },
+      { tab: "mains", sub: "House Specials", name: "Parisian 48 Hours Short Rib", desc: "48-hours slow cooked beef short ribs, café de paris sauce, fries, and short ribs sandwich", price: "440K", numPrice: 440000 },
+      { tab: "mains", sub: "House Specials", name: "Slow-Cooked Beef Cheek with Creamy Peppercorn Sauce", desc: "Braised beef cheek, dijon mustard, cream, green peppercorn", price: "275K", numPrice: 275000 },
+
+      // Mains
+      { tab: "mains", sub: "Mains", name: "Seared Barramundi with Beurre Blanc Sauce", desc: "Barramundi, beurre blanc sauce, cherry tomato, black olive", price: "260K", numPrice: 260000 },
+      { tab: "mains", sub: "Mains", name: "Duck Confit", desc: "Confit duck leg, red orange sauce, arugula salad", price: "220K", numPrice: 220000 },
+      { tab: "mains", sub: "Mains", name: "Burger N' Lobster", desc: "Australian beef patty, diced lobster, sunny side up, homemade sauce", price: "275K", numPrice: 275000 },
+      { tab: "mains", sub: "Mains", name: "Chicken Alla Parmigiana", desc: "Fried chicken thigh, mozzarella, parmesan, tomato sauce", price: "150K", numPrice: 150000 },
+
+      // Pasta & Risotto
+      { tab: "pasta", sub: "Pasta & Risotto", name: "Truffle Ai Fungi Pasta", desc: "Mixed mushrooms, truffle oil, homemade cream sauce", price: "130K", numPrice: 130000 },
+      { tab: "pasta", sub: "Pasta & Risotto", name: "Classic Carbonara", desc: "Beef bacon, carbonara, grana padano", price: "115K", numPrice: 115000 },
+      { tab: "pasta", sub: "Pasta & Risotto", name: "Wagyu Beef Ragu", desc: "Tomato based sauce, braised beef chunk, grana padano", price: "125K", numPrice: 125000 },
+      { tab: "pasta", sub: "Pasta & Risotto", name: "Creamy Basil Pesto", desc: "Grilled chicken, pine nuts, grana padano", price: "115K", numPrice: 115000 },
+      { tab: "pasta", sub: "Pasta & Risotto", name: "Aglio e Olio", desc: "Choice of prawn / chicken, cherry tomato, chili, mollica crumble", price: "95K", numPrice: 95000 },
+      { tab: "pasta", sub: "Pasta & Risotto", name: "Vongole Seafood Pasta", desc: "Prawn, squid, clams, mollica crumble, grana padano", price: "115K", numPrice: 115000 },
+      { tab: "pasta", sub: "Pasta & Risotto", name: "Smoked Duck Pasta", desc: "Bucatini, garlic, caramelized onion, smoked duck", price: "155K", numPrice: 155000 },
+      { tab: "pasta", sub: "Pasta & Risotto", name: "Prawn Pink Sauce Pasta", desc: "Spaghetti, seafood bisque pink sauce, king prawn", price: "125K", numPrice: 125000 },
+      { tab: "pasta", sub: "Pasta & Risotto", name: "Risotto Safron Bone Marrow", desc: "Roasted bone marrow, beef ragu, grana padano", price: "180K", numPrice: 180000 },
+      { tab: "pasta", sub: "Pasta & Risotto", name: "Single Sheet Lasagna", desc: "Beef ragu, pesto, mozzarella", price: "115K", numPrice: 115000 },
+
+      // Appetizers
+      { tab: "appetizers", sub: "Appetizers", name: "Truffle Wagyu Beef Croquette", desc: "Minced beef, truffle paste, bechamel, 2 kinds of cheese, truffle aioli", price: "70K", numPrice: 70000 },
+      { tab: "appetizers", sub: "Appetizers", name: "Caramelized Roasted Bone Marrow", desc: "Bread crumb molica, caramelized onion, served with sourdough", price: "70K", numPrice: 70000 },
+      { tab: "appetizers", sub: "Appetizers", name: "Bone Marrow Beef Tartare", desc: "Roasted bone marrow, minced raw beef, capers, pickle, potato chips", price: "135K", numPrice: 135000 },
+      { tab: "appetizers", sub: "Appetizers", name: "Classic Caesar Salad", desc: "Baby romaine, cherry tomato, grana padano, beef bacon, caesar dressing", price: "90K", numPrice: 90000 },
+      { tab: "appetizers", sub: "Appetizers", name: "Potato Gratin with Steak", desc: "Diced potato gratin, Wagyu steak, cacio e pepe sauce", price: "110K", numPrice: 110000 },
+      { tab: "appetizers", sub: "Appetizers", name: "Quattro Formaggi Tortilla Pizza", desc: "Tortilla, 4 kinds of cheese, honey", price: "128K", numPrice: 128000 },
+      { tab: "appetizers", sub: "Appetizers", name: "Short Ribs Skewer", desc: "Slow braised beef short ribs, potato wedges, bourguignon sauce", price: "150K", numPrice: 150000 },
+
+      // Sides & For Little Ones
+      { tab: "sides", sub: "Sides", name: "Parmigiano Potato Purè", desc: "Side dish", price: "55K", numPrice: 55000 },
+      { tab: "sides", sub: "Sides", name: "Creamed Baby Spinach", desc: "Side dish", price: "55K", numPrice: 55000 },
+      { tab: "sides", sub: "Sides", name: "Chared Wild Mushroom", desc: "Side dish", price: "55K", numPrice: 55000 },
+      { tab: "sides", sub: "Sides", name: "Housemade Truffle Fries", desc: "Side dish", price: "55K", numPrice: 55000 },
+      { tab: "sides", sub: "Sides", name: "Chared Asparagus with Hollandaise", desc: "Side dish", price: "80K", numPrice: 80000 },
+      { tab: "sides", sub: "For Little Ones", name: "Fish & Chips", desc: "Deep fried barramundi, fries, tartare sauce", price: "135K", numPrice: 135000 },
+      { tab: "sides", sub: "For Little Ones", name: "Chicken Tenders", desc: "Deep fried chicken, fries, cheese sauce", price: "135K", numPrice: 135000 },
+      { tab: "sides", sub: "For Little Ones", name: "Spaghetti Meatballs", desc: "Wagyu meatball, tomato sauce", price: "145K", numPrice: 145000 },
+
+      // Desserts
+      { tab: "desserts", sub: "Desserts", name: "Vanilla Crème Brûlée", desc: "Baked vanilla custard, caramelized sugar", price: "75K", numPrice: 75000 },
+      { tab: "desserts", sub: "Desserts", name: "Tiramisu", desc: "Coffee infused lady finger, mascarpone cream", price: "75K", numPrice: 75000 },
+      { tab: "desserts", sub: "Desserts", name: "Chocolate Hazelnut Mousse", desc: "Hazelnut chocolate mousse, whipped cream", price: "80K", numPrice: 80000 },
+      { tab: "desserts", sub: "Desserts", name: "Tre Fondete", desc: "Three dark chocolate fondant, ice cream, crumbs", price: "75K", numPrice: 75000 },
+
+      // Drinks — Mocktail
+      { tab: "drinks", sub: "Drinks — Mocktail", name: "Redberry Basil", desc: "Rosella basil rosemary tea, strawberry, lime", price: "50K", numPrice: 50000 },
+      { tab: "drinks", sub: "Drinks — Mocktail", name: "Honey Peach Tea", desc: "Green tea, honey, peach, lemon", price: "50K", numPrice: 50000 },
+      { tab: "drinks", sub: "Drinks — Mocktail", name: "Blue Lagoon", desc: "Lychee, mint, blue lagoon", price: "50K", numPrice: 50000 },
+      { tab: "drinks", sub: "Drinks — Mocktail", name: "Sparkling Passion Fruit", desc: "Passion fruit, pineapple, soda water", price: "50K", numPrice: 50000 },
+      { tab: "drinks", sub: "Drinks — Mocktail", name: "Old Fashion Tea", desc: "Roasted barley tea, vanilla, palm sugar", price: "50K", numPrice: 50000 },
+      { tab: "drinks", sub: "Drinks — Mocktail", name: "Creamy Mango Honey", desc: "Green tea, mango, apple, honey cream", price: "50K", numPrice: 50000 },
+
+      // Drinks — Coffee
+      { tab: "drinks", sub: "Drinks — Coffee", name: "Espresso", desc: "Coffee", price: "35K", numPrice: 35000 },
+      { tab: "drinks", sub: "Drinks — Coffee", name: "Americano", desc: "Coffee", price: "45K", numPrice: 45000 },
+      { tab: "drinks", sub: "Drinks — Coffee", name: "Cafe Latte", desc: "Coffee", price: "50K", numPrice: 50000 },
+      { tab: "drinks", sub: "Drinks — Coffee", name: "Cappuccino", desc: "Coffee", price: "50K", numPrice: 50000 },
+
+      // Drinks — Others
+      { tab: "drinks", sub: "Drinks — Others", name: "Soft Drink (Coca Cola / Sprite)", desc: "Beverage", price: "30K", numPrice: 30000 },
+      { tab: "drinks", sub: "Drinks — Others", name: "Still Water", desc: "Mineral water", price: "25K", numPrice: 25000 },
+      { tab: "drinks", sub: "Drinks — Others", name: "Sparkling Water", desc: "Sparkling mineral water", price: "40K", numPrice: 40000 },
+      { tab: "drinks", sub: "Drinks — Others", name: "Iced Tea", desc: "Tea", price: "35K", numPrice: 35000 },
+      { tab: "drinks", sub: "Drinks — Others", name: "Lychee Tea", desc: "Tea", price: "40K", numPrice: 40000 },
+      { tab: "drinks", sub: "Drinks — Others", name: "Hot Tea", desc: "Tea", price: "40K", numPrice: 40000 }
+    ];
+
+    const bookCover = document.getElementById("bookCover");
+    const bookLockBtn = document.getElementById("bookLockBtn");
+    const pages = document.querySelectorAll(".page");
+    const bgm = document.getElementById("bgm");
+    const audioBtn = document.getElementById("audioBtn");
+    let playing = false;
+
+    function startAudioIfIdle() {
+      if (playing) return;
+      bgm.play().then(() => {
+        playing = true;
+        audioBtn.textContent = "Audio On";
+      }).catch(() => {});
+    }
+
+    function openBook() {
+      if (bookCover.classList.contains("unlocking")) return;
+      startAudioIfIdle();
+      bookCover.classList.add("unlocking");
+      setTimeout(() => {
+        bookCover.classList.add("is-open");
+      }, 360);
+    }
+
+    function closeBook() {
+      bookCover.classList.remove("is-open");
+      setTimeout(() => {
+        bookCover.classList.remove("unlocking");
+      }, 450);
+    }
+
+    bookLockBtn.addEventListener("click", openBook);
+    bookLockBtn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openBook();
+      }
+    });
+
+    document.getElementById("closeBookBtn").addEventListener("click", closeBook);
+
+    function goToPage(pageNum) {
+      if (!bookCover.classList.contains("is-open")) {
+        openBook();
+      }
+      pages.forEach((p) => p.classList.remove("active"));
+      const target = document.querySelector(`.page[data-page="${pageNum}"]`);
+      if (!target) return;
+      target.classList.add("active");
+
+      if (String(pageNum) === "3") {
+        renderConfirmationSummary();
+      }
+      if (String(pageNum) === "4") {
+        requestAnimationFrame(() => {
+          for (let i = 0; i < slotCount; i++) {
+            applySlotTransform(i);
+          }
+        });
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const navTrigger = e.target.closest("[data-goto]");
+      if (navTrigger) {
+        goToPage(navTrigger.dataset.goto);
+      }
+    });
+
+    audioBtn.addEventListener("click", () => {
+      if (playing) {
+        bgm.pause();
+        playing = false;
+        audioBtn.textContent = "Audio Off";
+      } else {
+        bgm.play().then(() => {
+          playing = true;
+          audioBtn.textContent = "Audio On";
+        }).catch(() => {
+          audioBtn.textContent = "No Audio";
+        });
+      }
+    });
+
+    // ==========================================
+    // CALENDAR REMINDER (GOOGLE CALENDAR & .ICS)
+    // ==========================================
+    const gcalTitle = encodeURIComponent("1st Anniversary Dinner — Charné Steakroom");
+    const gcalDetails = encodeURIComponent(
+      `Merayakan 1 tahun sejak 25 Desember 2025.\nReservasi: 2 Pax (Ricky & Helen)\nDresscode: Smart Casual / Earth Tone\nGoogle Maps: ${MAPS_URL}`
+    );
+    const gcalLocation = encodeURIComponent(`Charné Steakroom (${MAPS_URL})`);
+    document.getElementById("gcalLink").href =
+      `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${gcalTitle}&dates=20261225T110000Z/20261225T130000Z&details=${gcalDetails}&location=${gcalLocation}`;
+
+    function downloadIcsReminder() {
+      const icsLines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Anniversary Dinner//Charne Steakroom//ID",
+        "BEGIN:VEVENT",
+        "UID:anniv-20261225-charne@dinner",
+        "DTSTAMP:20261215T000000Z",
+        "DTSTART:20261225T110000Z",
+        "DTEND:20261225T130000Z",
+        "SUMMARY:1st Anniversary Dinner — Charné Steakroom",
+        `LOCATION:Charné Steakroom (${MAPS_URL})`,
+        `DESCRIPTION:Makan malam berdua merayakan 1 tahun sejak 25 Desember 2025. Dresscode: Smart Casual / Earth Tone. Maps: ${MAPS_URL}`,
+        "BEGIN:VALARM",
+        "TRIGGER:-P1D",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:Besok 1st Anniversary Dinner di Charné Steakroom pukul 18.00 WIB",
+        "END:VALARM",
+        "BEGIN:VALARM",
+        "TRIGGER:-PT2H",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:2 jam lagi: 1st Anniversary Dinner di Charné Steakroom (18.00 WIB)",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsLines], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Reminder-Dinner-Charne-25Des2026.ics";
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("icsDownloadBtn").addEventListener("click", downloadIcsReminder);
+    document.getElementById("icsDownloadBtn2").addEventListener("click", downloadIcsReminder);
+
+    // ==========================================
+    // MENU SELECTION (NO PRE-SELECTED ITEMS)
+    // ==========================================
+    const selectedDishes = new Set();
+    let activeCategory = "steaks";
+    const menuListEl = document.getElementById("menuList");
+    const steakPrefsEl = document.getElementById("steakPrefs");
+    const SAUCE_ITEM_NAME = "Tambahan Saus Steak (Truffle Mushroom / Blackpepper / Beef Au Jus / Beurre Blanc)";
+
+    function renderMenuCategory(cat) {
+      activeCategory = cat;
+
+      if (cat === "steaks") {
+        steakPrefsEl.classList.remove("hidden");
+        menuListEl.classList.remove("expanded");
+      } else {
+        steakPrefsEl.classList.add("hidden");
+        menuListEl.classList.add("expanded");
+      }
+
+      menuListEl.innerHTML = "";
+      menuListEl.scrollTop = 0;
+      const filtered = FULL_MENU_ITEMS.filter((item) => item.tab === cat);
+      let lastSub = "";
+
+      filtered.forEach((item) => {
+        if (item.sub !== lastSub) {
+          lastSub = item.sub;
+          const divider = document.createElement("div");
+          divider.className = "sub-cat-divider";
+          divider.textContent = item.sub;
+          menuListEl.appendChild(divider);
+        }
+
+        const isSelected = selectedDishes.has(item.name);
+        const card = document.createElement("div");
+        card.className = "dish-item" + (isSelected ? " selected" : "");
+        card.innerHTML = `
+          <div>
+            <div class="dish-name">${item.name}</div>
+            <div class="dish-desc">${item.desc}</div>
+          </div>
+          <div class="dish-meta">
+            <span class="dish-price">${item.price}</span>
+            <span class="dish-check">${isSelected ? "Dipilih" : "Pilih"}</span>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          if (selectedDishes.has(item.name)) {
+            selectedDishes.delete(item.name);
+          } else {
+            selectedDishes.add(item.name);
+          }
+          renderMenuCategory(activeCategory);
+        });
+        menuListEl.appendChild(card);
+      });
+    }
+
+    document.getElementById("menuTabs").addEventListener("click", (e) => {
+      const tab = e.target.closest(".tab-btn");
+      if (!tab) return;
+      document.querySelectorAll(".tab-btn").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      renderMenuCategory(tab.dataset.cat);
+    });
+
+    renderMenuCategory("steaks");
+
+    function hasSteakSelected() {
+      const steakNames = new Set(
+        FULL_MENU_ITEMS.filter((s) => s.tab === "steaks" && s.name !== SAUCE_ITEM_NAME).map((s) => s.name)
+      );
+      return Array.from(selectedDishes).some((name) => steakNames.has(name));
+    }
+
+    function renderConfirmationSummary() {
+      const doneness = document.getElementById("donenessSelect").value;
+      const sauce = document.getElementById("sauceSelect").value;
+      const items = selectedDishes.size > 0 ? Array.from(selectedDishes).join(", ") : "Pilih langsung di restoran";
+      const steakLine = hasSteakSelected()
+        ? `<div style="margin-top: 6px; color: var(--ink-muted); font-size: 12px;">Preferensi Steak: ${doneness} • ${sauce}</div>`
+        : "";
+
+      document.getElementById("summaryMenuBox").innerHTML = `
+        <strong>Pilihan Menu Helen</strong>
+        <div>${items}</div>
+        ${steakLine}
+      `;
+    }
+
+    document.getElementById("sendWaBtn").addEventListener("click", () => {
+      const doneness = document.getElementById("donenessSelect").value;
+      const sauce = document.getElementById("sauceSelect").value;
+      const items = selectedDishes.size > 0 ? Array.from(selectedDishes).join(", ") : "Pilih di tempat";
+      const steakText = hasSteakSelected() ? `\nPreferensi Steak: ${doneness} (${sauce})` : "";
+
+      const text =
+        `Halo Ricky, saya sudah membuka buku undangan 1st Anniversary dan mengonfirmasi hadir:\n\n` +
+        `Tempat: Charné Steakroom (${MAPS_URL})\n` +
+        `Tanggal: Jumat, 25 Desember 2026\n` +
+        `Waktu: 18.00 WIB (2 Pax)\n` +
+        `Pilihan Menu: ${items}${steakText}\n\n` +
+        `Sampai ketemu malam itu!`;
+      window.open(`https://wa.me/628979820388?text=${encodeURIComponent(text)}`, "_blank");
+    });
+
+    // ==========================================
+    // SECRET HOST BILL CALCULATOR (RICKY ONLY)
+    // ==========================================
+    const secretBillModal = document.getElementById("secretBillModal");
+    const secretItemsList = document.getElementById("secretItemsList");
+    const secretSearchInput = document.getElementById("secretSearchInput");
+    const billBreakdown = document.getElementById("billBreakdown");
+    const hostQuantities = {};
+    let serviceRate = 0.07;
+
+    function formatRupiah(num) {
+      const sign = num < 0 ? "-" : "";
+      const absVal = Math.abs(Math.round(num));
+      return `${sign}Rp ${absVal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`;
+    }
+
+    function openSecretBillCalculator() {
+      const sauceVal = document.getElementById("sauceSelect").value;
+      const extraSauceChosen = hasSteakSelected() && sauceVal !== "Tanpa Tambahan Saus";
+
+      FULL_MENU_ITEMS.forEach((item) => {
+        if (selectedDishes.has(item.name) && (!hostQuantities[item.name] || hostQuantities[item.name] === 0)) {
+          hostQuantities[item.name] = 1;
+        } else if (item.name === SAUCE_ITEM_NAME && extraSauceChosen && (!hostQuantities[item.name] || hostQuantities[item.name] === 0)) {
+          hostQuantities[item.name] = 1;
+        } else if (!hostQuantities[item.name]) {
+          hostQuantities[item.name] = 0;
+        }
+      });
+
+      secretSearchInput.value = "";
+      renderSecretCalculator();
+      secretBillModal.classList.add("open");
+    }
+
+    function renderSecretCalculator() {
+      const keyword = secretSearchInput.value.trim().toLowerCase();
+      secretItemsList.innerHTML = "";
+
+      let lastSub = "";
+      FULL_MENU_ITEMS.forEach((item) => {
+        if (keyword && !item.name.toLowerCase().includes(keyword) && !item.sub.toLowerCase().includes(keyword)) {
+          return;
+        }
+
+        if (item.sub !== lastSub) {
+          lastSub = item.sub;
+          const header = document.createElement("div");
+          header.className = "secret-cat-label";
+          header.textContent = item.sub;
+          secretItemsList.appendChild(header);
+        }
+
+        const qty = hostQuantities[item.name] || 0;
+        const row = document.createElement("div");
+        row.className = "secret-item-row";
+        row.innerHTML = `
+          <div>
+            <div style="font-weight: ${qty > 0 ? "600" : "400"};">${item.name}</div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--ink-muted);">${formatRupiah(item.numPrice)}</div>
+          </div>
+          <div class="qty-stepper">
+            <button type="button" class="qty-btn" data-act="dec" data-dish="${item.name.replace(/"/g, "&quot;")}">-</button>
+            <span class="qty-val">${qty}</span>
+            <button type="button" class="qty-btn" data-act="inc" data-dish="${item.name.replace(/"/g, "&quot;")}">+</button>
+          </div>
+        `;
+        secretItemsList.appendChild(row);
+      });
+
+      let subtotal = 0;
+      FULL_MENU_ITEMS.forEach((item) => {
+        const qty = hostQuantities[item.name] || 0;
+        subtotal += item.numPrice * qty;
+      });
+
+      const serviceFee = subtotal * serviceRate;
+      const pb1Tax = (subtotal + serviceFee) * 0.10;
+      const grossTotal = subtotal + serviceFee + pb1Tax;
+      const netPayable = Math.max(0, grossTotal - DEPOSIT_AMOUNT);
+
+      billBreakdown.innerHTML = `
+        <div class="bill-line">
+          <span>Subtotal Menu</span>
+          <span>${formatRupiah(subtotal)}</span>
+        </div>
+        <div class="bill-line muted">
+          <span>
+            Service Charge
+            <select class="service-select" id="serviceRateSelect" aria-label="Persentase Service Charge">
+              <option value="0" ${serviceRate === 0 ? "selected" : ""}>0%</option>
+              <option value="0.05" ${serviceRate === 0.05 ? "selected" : ""}>5%</option>
+              <option value="0.07" ${serviceRate === 0.07 ? "selected" : ""}>7%</option>
+              <option value="0.10" ${serviceRate === 0.10 ? "selected" : ""}>10%</option>
+            </select>
+          </span>
+          <span>${formatRupiah(serviceFee)}</span>
+        </div>
+        <div class="bill-line muted">
+          <span>PB1 / Pajak Restoran (10%)</span>
+          <span>${formatRupiah(pb1Tax)}</span>
+        </div>
+        <div class="bill-line" style="border-top: 1px dashed var(--hairline-strong); margin-top: 4px; padding-top: 6px; font-weight: 600;">
+          <span>Total Bill (Termasuk Tax)</span>
+          <span>${formatRupiah(grossTotal)}</span>
+        </div>
+        <div class="bill-line deposit">
+          <span>Deposit Reservasi</span>
+          <span>- ${formatRupiah(DEPOSIT_AMOUNT)}</span>
+        </div>
+        <div class="bill-line net-total">
+          <span>Est. Sisa Bayar di Tempat</span>
+          <span>${formatRupiah(netPayable)}</span>
+        </div>
+      `;
+
+      document.getElementById("serviceRateSelect").addEventListener("change", (e) => {
+        serviceRate = parseFloat(e.target.value);
+        renderSecretCalculator();
+      });
+    }
+
+    secretSearchInput.addEventListener("input", renderSecretCalculator);
+
+    secretItemsList.addEventListener("click", (e) => {
+      const btn = e.target.closest(".qty-btn");
+      if (!btn) return;
+      const dish = btn.dataset.dish;
+      const act = btn.dataset.act;
+      const current = hostQuantities[dish] || 0;
+      hostQuantities[dish] = act === "inc" ? current + 1 : Math.max(0, current - 1);
+      renderSecretCalculator();
+    });
+
+    document.getElementById("closeSecretModal").addEventListener("click", () => {
+      secretBillModal.classList.remove("open");
+    });
+
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+    document.querySelectorAll(".secret-trigger").forEach((el) => {
+      el.addEventListener("click", () => {
+        secretTapCount += 1;
+        clearTimeout(secretTapTimer);
+        secretTapTimer = setTimeout(() => {
+          secretTapCount = 0;
+        }, 1800);
+        if (secretTapCount >= 5) {
+          secretTapCount = 0;
+          openSecretBillCalculator();
+        }
+      });
+    });
+
+    if (window.location.hash.toLowerCase() === "#ricky") {
+      openBook();
+      setTimeout(openSecretBillCalculator, 500);
+    }
+
+    // ==========================================
+    // PHOTO BOX: 3/4/5 SLOTS, PORTRAIT/LANDSCAPE & PAN/ZOOM
+    // ==========================================
+    const THEMES = [
+      { id: "theme-cream", label: "Bingkai: Cream" },
+      { id: "theme-velvet", label: "Bingkai: Velvet" },
+      { id: "theme-film", label: "Bingkai: Film" },
+      { id: "theme-bordeaux", label: "Bingkai: Bordeaux" },
+      { id: "theme-sage", label: "Bingkai: Sage" },
+      { id: "theme-blush", label: "Bingkai: Blush" }
+    ];
+
+    const TONES = [
+      { id: "tone-none", label: "Tone: Asli", filter: "none" },
+      { id: "tone-warm", label: "Tone: Warm Film", filter: "contrast(1.06) saturate(1.14) sepia(0.16)" },
+      { id: "tone-candle", label: "Tone: Candlelight", filter: "brightness(0.92) contrast(1.18) saturate(1.08) sepia(0.22)" },
+      { id: "tone-rose", label: "Tone: Soft Rose", filter: "brightness(1.03) contrast(1.02) saturate(1.15) hue-rotate(-8deg) sepia(0.1)" },
+      { id: "tone-vintage", label: "Tone: Vintage", filter: "brightness(1.04) contrast(0.9) saturate(0.8) sepia(0.32)" },
+      { id: "tone-noir", label: "Tone: Noir B&W", filter: "grayscale(1) contrast(1.22) brightness(0.96)" }
+    ];
+
+    const SLOT_OPTIONS = [3, 4, 5];
+    let slotOptionIdx = 0;
+    let slotCount = 3;
+    let orientation = "landscape";
+    let themeIdx = 0;
+    let toneIdx = 0;
+
+    const slotStates = Array.from({ length: 5 }, () => ({
+      img: null,
+      dataUrl: null,
+      scale: 1,
+      panX: 0,
+      panY: 0
+    }));
+
+    let editingSlot = 0;
+    const multiInput = document.getElementById("multiPhotoInput");
+    const singleInput = document.getElementById("singlePhotoInput");
+    const photoSlotsContainer = document.getElementById("photoSlots");
+    const photoStrip = document.getElementById("photoStrip");
+    const zoomToolbar = document.getElementById("zoomToolbar");
+    const zoomSlider = document.getElementById("zoomSlider");
+    const activeSlotLabel = document.getElementById("activeSlotLabel");
+    const uploadAllBtn = document.getElementById("uploadAllBtn");
+    const slotCountBtn = document.getElementById("slotCountBtn");
+    const orientCycleBtn = document.getElementById("orientCycleBtn");
+
+    function getSlotElements() {
+      return photoSlotsContainer.querySelectorAll(".photo-slot");
+    }
+
+    function applySlotTransform(idx) {
+      const slotEls = getSlotElements();
+      const slot = slotEls[idx];
+      const state = slotStates[idx];
+      if (!slot || !state || !state.img) return;
+      const imgEl = slot.querySelector("img");
+      if (!imgEl) return;
+
+      const slotW = slot.clientWidth || (orientation === "portrait" ? 170 : 202);
+      const slotH = slot.clientHeight || (orientation === "portrait" ? 212 : 126);
+      const imgRatio = state.img.naturalWidth / state.img.naturalHeight;
+      const boxRatio = slotW / slotH;
+
+      let baseW, baseH;
+      if (imgRatio > boxRatio) {
+        baseH = slotH;
+        baseW = slotH * imgRatio;
+      } else {
+        baseW = slotW;
+        baseH = slotW / imgRatio;
+      }
+
+      const scaledW = baseW * state.scale;
+      const scaledH = baseH * state.scale;
+
+      const maxPanX = Math.max(0, (scaledW - slotW) / 2);
+      const maxPanY = Math.max(0, (scaledH - slotH) / 2);
+      state.panX = Math.max(-maxPanX, Math.min(maxPanX, state.panX));
+      state.panY = Math.max(-maxPanY, Math.min(maxPanY, state.panY));
+
+      imgEl.style.width = `${baseW}px`;
+      imgEl.style.height = `${baseH}px`;
+      imgEl.style.transform = `translate(calc(-50% + ${state.panX}px), calc(-50% + ${state.panY}px)) scale(${state.scale})`;
+    }
+
+    function selectSlotForEditing(idx) {
+      editingSlot = idx;
+      const slotEls = getSlotElements();
+      slotEls.forEach((s, i) => s.classList.toggle("active-edit", i === idx && Boolean(slotStates[i].img)));
+
+      const state = slotStates[idx];
+      if (state && state.img) {
+        zoomToolbar.classList.remove("hidden");
+        activeSlotLabel.textContent = `Foto 0${idx + 1}`;
+        zoomSlider.value = state.scale;
+      } else {
+        zoomToolbar.classList.add("hidden");
+      }
+    }
+
+    function bindSlotEvents(slot, idx) {
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+      let startPanX = 0;
+      let startPanY = 0;
+
+      slot.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("[data-replace]")) {
+          editingSlot = idx;
+          singleInput.click();
+          return;
+        }
+
+        if (!slotStates[idx].img) {
+          editingSlot = idx;
+          singleInput.click();
+          return;
+        }
+
+        selectSlotForEditing(idx);
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        startPanX = slotStates[idx].panX;
+        startPanY = slotStates[idx].panY;
+        slot.setPointerCapture(e.pointerId);
+      });
+
+      slot.addEventListener("pointermove", (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        slotStates[idx].panX = startPanX + dx;
+        slotStates[idx].panY = startPanY + dy;
+        applySlotTransform(idx);
+      });
+
+      const endDrag = () => {
+        isDragging = false;
+      };
+      slot.addEventListener("pointerup", endDrag);
+      slot.addEventListener("pointercancel", endDrag);
+
+      slot.addEventListener("wheel", (e) => {
+        if (!slotStates[idx].img) return;
+        e.preventDefault();
+        selectSlotForEditing(idx);
+        const delta = e.deltaY < 0 ? 0.08 : -0.08;
+        slotStates[idx].scale = Math.max(1, Math.min(2.6, slotStates[idx].scale + delta));
+        zoomSlider.value = slotStates[idx].scale;
+        applySlotTransform(idx);
+      }, { passive: false });
+    }
+
+    function renderPhotoSlots() {
+      photoSlotsContainer.innerHTML = "";
+      const activeToneId = TONES[toneIdx].id;
+
+      for (let i = 0; i < slotCount; i++) {
+        const slot = document.createElement("div");
+        slot.className = `photo-slot ${activeToneId}`;
+        slot.dataset.slot = String(i);
+
+        const state = slotStates[i];
+        if (state.img && state.dataUrl) {
+          slot.classList.add("has-image");
+          slot.innerHTML = `
+            <img src="${state.dataUrl}" alt="Foto 0${i + 1}" />
+            <button type="button" class="replace-photo-pill" data-replace="${i}">Ganti</button>
+          `;
+        } else {
+          slot.innerHTML = `<span class="slot-placeholder">Ketuk untuk unggah Foto 0${i + 1}</span>`;
+        }
+
+        bindSlotEvents(slot, i);
+        photoSlotsContainer.appendChild(slot);
+      }
+
+      requestAnimationFrame(() => {
+        for (let i = 0; i < slotCount; i++) {
+          if (slotStates[i].img) {
+            applySlotTransform(i);
+          }
+        }
+        if (editingSlot >= slotCount) {
+          editingSlot = 0;
+        }
+        selectSlotForEditing(editingSlot);
+      });
+    }
+
+    function loadPhotoIntoSlot(idx, dataUrl) {
+      const img = new Image();
+      img.onload = () => {
+        slotStates[idx] = { img, dataUrl, scale: 1, panX: 0, panY: 0 };
+        renderPhotoSlots();
+        selectSlotForEditing(idx);
+      };
+      img.src = dataUrl;
+    }
+
+    renderPhotoSlots();
+
+    uploadAllBtn.addEventListener("click", () => multiInput.click());
+
+    multiInput.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files).slice(0, slotCount);
+      files.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => loadPhotoIntoSlot(idx, ev.target.result);
+        reader.readAsDataURL(file);
+      });
+      multiInput.value = "";
+    });
+
+    singleInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => loadPhotoIntoSlot(editingSlot, ev.target.result);
+      reader.readAsDataURL(file);
+      singleInput.value = "";
+    });
+
+    slotCountBtn.addEventListener("click", () => {
+      slotOptionIdx = (slotOptionIdx + 1) % SLOT_OPTIONS.length;
+      slotCount = SLOT_OPTIONS[slotOptionIdx];
+      slotCountBtn.textContent = `Slot: ${slotCount} Foto`;
+      uploadAllBtn.textContent = `+ Pilih ${slotCount} Foto`;
+      renderPhotoSlots();
+    });
+
+    orientCycleBtn.addEventListener("click", () => {
+      orientation = orientation === "landscape" ? "portrait" : "landscape";
+      orientCycleBtn.textContent = orientation === "landscape" ? "Format: Landscape" : "Format: Portrait";
+      photoStrip.classList.remove("orient-landscape", "orient-portrait");
+      photoStrip.classList.add(`orient-${orientation}`);
+
+      requestAnimationFrame(() => {
+        for (let i = 0; i < slotCount; i++) {
+          if (slotStates[i].img) {
+            slotStates[i].panX = 0;
+            slotStates[i].panY = 0;
+            applySlotTransform(i);
+          }
+        }
+      });
+    });
+
+    zoomSlider.addEventListener("input", () => {
+      if (!slotStates[editingSlot].img) return;
+      slotStates[editingSlot].scale = parseFloat(zoomSlider.value);
+      applySlotTransform(editingSlot);
+    });
+
+    document.getElementById("resetPosBtn").addEventListener("click", () => {
+      if (!slotStates[editingSlot].img) return;
+      slotStates[editingSlot].scale = 1;
+      slotStates[editingSlot].panX = 0;
+      slotStates[editingSlot].panY = 0;
+      zoomSlider.value = 1;
+      applySlotTransform(editingSlot);
+    });
+
+    const themeCycleBtn = document.getElementById("themeCycleBtn");
+    themeCycleBtn.addEventListener("click", () => {
+      themeIdx = (themeIdx + 1) % THEMES.length;
+      const activeTheme = THEMES[themeIdx];
+      themeCycleBtn.textContent = activeTheme.label;
+      photoStrip.className = `photostrip-preview ${activeTheme.id} orient-${orientation}`;
+    });
+
+    const toneCycleBtn = document.getElementById("toneCycleBtn");
+    toneCycleBtn.addEventListener("click", () => {
+      toneIdx = (toneIdx + 1) % TONES.length;
+      const activeTone = TONES[toneIdx];
+      toneCycleBtn.textContent = activeTone.label;
+      getSlotElements().forEach((slot) => {
+        TONES.forEach((t) => slot.classList.remove(t.id));
+        slot.classList.add(activeTone.id);
+      });
+    });
+
+    const THEME_CANVAS_COLORS = {
+      "theme-cream": { outerBg: "#e5dec9", cardBg: "#fbf8f1", text: "#191816", subtext: "#7a232e", border: "rgba(25, 24, 22, 0.25)", slotBg: "#ebe5d8" },
+      "theme-velvet": { outerBg: "#0e0c0c", cardBg: "#181515", text: "#f4ede0", subtext: "#c5a065", border: "rgba(244, 237, 224, 0.25)", slotBg: "#262222" },
+      "theme-film": { outerBg: "#0c0c0c", cardBg: "#121212", text: "#e8dfc8", subtext: "#c5a065", border: "rgba(232, 223, 200, 0.25)", slotBg: "#22201e" },
+      "theme-bordeaux": { outerBg: "#2b0b10", cardBg: "#4f161e", text: "#f6efe2", subtext: "#e5c68b", border: "rgba(229, 198, 139, 0.35)", slotBg: "#3b1016" },
+      "theme-sage": { outerBg: "#c4cab8", cardBg: "#dce0d2", text: "#1f261e", subtext: "#495747", border: "rgba(31, 38, 30, 0.28)", slotBg: "#cdd2c2" },
+      "theme-blush": { outerBg: "#e3cccc", cardBg: "#f3e1e1", text: "#3a1f23", subtext: "#8a424d", border: "rgba(58, 31, 35, 0.25)", slotBg: "#e7d1d1" }
+    };
+
+    document.getElementById("downloadCollageBtn").addEventListener("click", () => {
+      const isPortrait = orientation === "portrait";
+      const stripW = isPortrait ? 680 : 820;
+      const padX = 56;
+      const photoW = stripW - padX * 2;
+      const photoH = isPortrait ? Math.round(photoW * 1.25) : Math.round(photoW * 0.625);
+      const gap = 28;
+      const headerH = 110;
+      const footerH = 175;
+      const stripH = headerH + slotCount * photoH + (slotCount - 1) * gap + footerH;
+
+      const margin = 120;
+      const W = stripW + margin * 2;
+      const H = stripH + margin * 2;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      const currentThemeId = THEMES[themeIdx].id;
+      const palette = THEME_CANVAS_COLORS[currentThemeId];
+
+      ctx.fillStyle = palette.outerBg;
+      ctx.fillRect(0, 0, W, H);
+
+      const stripX = margin;
+      const stripY = margin;
+
+      ctx.fillStyle = palette.cardBg;
+      ctx.fillRect(stripX, stripY, stripW, stripH);
+
+      ctx.strokeStyle = palette.border;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(stripX, stripY, stripW, stripH);
+
+      if (currentThemeId === "theme-film") {
+        ctx.fillStyle = "#3a3732";
+        for (let py = stripY + 30; py < stripY + stripH - 30; py += 56) {
+          ctx.fillRect(stripX + 14, py, 18, 28);
+          ctx.fillRect(stripX + stripW - 32, py, 18, 28);
+        }
+      }
+
+      ctx.fillStyle = palette.text;
+      ctx.globalAlpha = 0.72;
+      ctx.font = "500 22px monospace";
+      ctx.textAlign = "left";
+      ctx.fillText("CHARNÉ STEAKROOM", stripX + padX, stripY + 72);
+      ctx.textAlign = "right";
+      ctx.fillText("25.12.2026", stripX + stripW - padX, stripY + 72);
+      ctx.globalAlpha = 1;
+
+      const startPhotoY = stripY + headerH;
+      const slotEls = getSlotElements();
+
+      for (let i = 0; i < slotCount; i++) {
+        const state = slotStates[i];
+        const y = startPhotoY + i * (photoH + gap);
+        const x = stripX + padX;
+
+        ctx.fillStyle = palette.slotBg;
+        ctx.fillRect(x, y, photoW, photoH);
+
+        if (state.img) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(x, y, photoW, photoH);
+          ctx.clip();
+          ctx.filter = TONES[toneIdx].filter;
+
+          const previewSlotW = (slotEls[i] && slotEls[i].clientWidth) || (isPortrait ? 170 : 202);
+          const ratioMultiplier = photoW / previewSlotW;
+
+          const imgRatio = state.img.naturalWidth / state.img.naturalHeight;
+          const boxRatio = photoW / photoH;
+
+          let baseW, baseH;
+          if (imgRatio > boxRatio) {
+            baseH = photoH;
+            baseW = photoH * imgRatio;
+          } else {
+            baseW = photoW;
+            baseH = photoW / imgRatio;
+          }
+
+          const drawW = baseW * state.scale;
+          const drawH = baseH * state.scale;
+          const drawX = x + (photoW - drawW) / 2 + state.panX * ratioMultiplier;
+          const drawY = y + (photoH - drawH) / 2 + state.panY * ratioMultiplier;
+
+          ctx.drawImage(state.img, drawX, drawY, drawW, drawH);
+          ctx.restore();
+        } else {
+          ctx.fillStyle = palette.text;
+          ctx.globalAlpha = 0.45;
+          ctx.font = "20px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(`FOTO 0${i + 1}`, x + photoW / 2, y + photoH / 2 + 8);
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      const footerY = startPhotoY + slotCount * photoH + (slotCount - 1) * gap + 28;
+      ctx.strokeStyle = palette.border;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(stripX + padX, footerY);
+      ctx.lineTo(stripX + stripW - padX, footerY);
+      ctx.stroke();
+
+      ctx.fillStyle = palette.text;
+      ctx.font = `italic bold ${isPortrait ? 46 : 54}px Georgia, serif`;
+      ctx.textAlign = "center";
+      ctx.fillText("One Year Together", W / 2, footerY + 72);
+
+      ctx.fillStyle = palette.subtext;
+      ctx.font = `500 ${isPortrait ? 20 : 23}px monospace`;
+      ctx.fillText("365 DAYS OF US  •  SNAP & KEEP", W / 2, footerY + 118);
+
+      const link = document.createElement("a");
+      link.download = `1st-Anniversary-Charne-${slotCount}Foto-${orientation}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+  </script>
+</body>
+</html>
